@@ -3,3 +3,4 @@ base:
     - match: grain
     - owa
 
+    - owa_beacons

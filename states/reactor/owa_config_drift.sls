@@ -1,7 +1,11 @@
-# Alert only: the Exchange/OWA team wants to review a change before anything is put back.
-# Writes one line to the minion's syslog (journalctl -t owa-fim), tagged with the event data.
-alert_owa_config_changed:
-  local.cmd.run:
+# Remediate: someone changed a watched OWA config file, so re-apply the state that owns it (owa_config, from pillar).
+# The state only writes a file when it differs, so its own write does not raise another event: the loop ends.
+{% if data.get('change') in ('modify', 'create', 'delete', 'attrib') %}
+restore_owa_config:
+  local.state.apply:
     - tgt: {{ data['id'] }}
     - arg:
-      - "logger -t owa-fim 'owa config {{ data.get('change') }}: {{ data.get('path') }} on {{ data['id'] }}'"
+      - owa_config
+    - kwarg:
+        queue: True
+{% endif %}

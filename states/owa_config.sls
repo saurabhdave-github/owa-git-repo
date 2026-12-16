@@ -18,3 +18,13 @@ owa_config_file:
         owner={{ salt['pillar.get']('global_settings:owner', 'unknown') }}
     - require:
       - file: owa_config_dir
+
+owa_transport_file:
+  file.managed:
+    - name: {{ app.get('config_dir', '/tmp/owa') }}/transport.conf
+    - mode: '0644'
+    - contents: |
+        max_message_size_mb=25
+        owner={{ salt['pillar.get']('global_settings:owner', 'unknown') }}
+    - require:
+      - file: owa_config_dir

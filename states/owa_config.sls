@@ -6,6 +6,7 @@ owa_config_dir:
   file.directory:
     - name: {{ app.get('config_dir', '/tmp/owa') }}
     - mode: '0755'
+    - makedirs: True
 
 owa_config_file:
   file.managed:

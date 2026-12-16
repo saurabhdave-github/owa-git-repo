@@ -3,7 +3,7 @@
 # Interval and mask come from the company-wide defaults (global_fim, order 50, rendered first).
 {% set fim = pillar.get('global_fim', {}) %}
 {% set owa = pillar.get('owa', {}) %}
-{% set dir = owa.get('config_dir', '/tmp/owa') %}
+{% set dir = owa.get('config_dir', '/tmp/owa/' ~ grains['id']) %}
 beacons:
   inotify:
     - beacon_module: owa_inotify

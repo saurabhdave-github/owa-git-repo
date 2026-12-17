@@ -5,7 +5,7 @@ restore_owa_config:
   local.state.apply:
     - tgt: {{ data['id'] }}
     - arg:
-      - owa_config
+      - owa.owa_config
     - kwarg:
         queue: True
 {% endif %}
